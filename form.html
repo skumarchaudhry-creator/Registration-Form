@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Employee Form</title>
+</head>
+<body>
+
+<h2>Employee Entry Form</h2>
+
+<form id="myForm">
+
+Name:
+<input type="text" id="name"><br><br>
+
+Mobile:
+<input type="text" id="mobile"><br><br>
+
+Email:
+<input type="email" id="email"><br><br>
+
+<button type="submit">Submit</button>
+
+</form>
+
+<p id="msg"></p>
+
+<script>
+
+document.getElementById("myForm")
+.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+var data = {
+name: document.getElementById("name").value,
+mobile: document.getElementById("mobile").value,
+email: document.getElementById("email").value
+};
+
+fetch("https://script.google.com/macros/s/AKfycbztLQnHwXweTs0xk3-_H0dZi2yo38A-4WwTGab1HI1gQkj0z8zgiryzKJvpl1XeT3Qi/exec", {
+
+method: "POST",
+body: JSON.stringify(data)
+
+})
+
+.then(response => response.json())
+
+.then(result => {
+
+document.getElementById("msg").innerHTML =
+"Data Saved Successfully";
+
+document.getElementById("myForm").reset();
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
